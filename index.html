@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var scheme = localStorage.getItem("color-scheme");
+        if (scheme === "light" || scheme === "dark") {
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute("content", scheme);
+        }
+        var lang = localStorage.getItem("eleccalc-lang");
+        if (lang === "en" || lang === "th") document.documentElement.lang = lang;
+      } catch (error) {}
+    </script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef3f4" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071016" />
+    <meta
+      name="description"
+      content="ElecCalc Studio — electrical engineering calculators for power, cables, transformers, motors, circuits and earthing."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ElecCalc" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>ElecCalc Studio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
